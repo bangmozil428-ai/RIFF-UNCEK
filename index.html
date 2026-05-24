@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIFF UNCEK | Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg-dark: #030712;
+            --bg-card: #111827;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 30%);
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(96, 165, 250, 0.3));
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .payment-section {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-label {
+            text-align: center;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pay-method {
+            background: #1f2937;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pay-method:hover {
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .pay-method.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-left: 5px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .item-stock {
+            font-size: 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .item-reward {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 10px 0 20px;
+            font-weight: 500;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 20px;
+        }
+
+        button.btn-order {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button.btn-order:active {
+            transform: scale(0.98);
+        }
+
+        button.btn-order:hover {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-decoration: none;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RIFF UNCEK</div>
+        <p class="tagline">Top Up Unipk Termurah & Terpercaya</p>
+
+        <div class="payment-section">
+            <span class="payment-label">Pilih Metode Pembayaran</span>
+            <div class="payment-options">
+                <div class="pay-method" onclick="selectPayment('DANA', this)">
+                    <i class="fas fa-wallet"></i> DANA
+                </div>
+                <div class="pay-method" onclick="selectPayment('GOPAY', this)">
+                    <i class="fas fa-money-bill-wave"></i> GOPAY
+                </div>
+                <div class="pay-method" onclick="selectPayment('OVO', this)">
+                    <i class="fas fa-credit-card"></i> OVO
+                </div>
+                <div class="pay-method" onclick="selectPayment('QRIS', this)">
+                    <i class="fas fa-qrcode"></i> QRIS
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="product-title">Paket Unipk</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 13k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">30 RESS</div>
+                <div class="item-price">Rp 13.000</div>
+                <button class="btn-order" onclick="order('UNCEK 13k', '13.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 17k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">40 RESS</div>
+                <div class="item-price">Rp 17.000</div>
+                <button class="btn-order" onclick="order('UNCEK 17k', '17.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 20k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">50 RESS</div>
+                <div class="item-price">Rp 20.000</div>
+                <button class="btn-order" onclick="order('UNCEK 20k', '20.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 25k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">100 RESS</div>
+                <div class="item-price">Rp 25.000</div>
+                <button class="btn-order" onclick="order('UNCEK 25k', '25.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 35k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">150 RESS</div>
+                <div class="item-price">Rp 35.000</div>
+                <button class="btn-order" onclick="order('UNCEK 35k', '35.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="item-name">UNCEK 40k</span>
+                    <span class="item-stock">Ready</span>
+                </div>
+                <div class="item-reward">200 RESS</div>
+                <div class="item-price">Rp 40.000</div>
+                <button class="btn-order" onclick="order('UNCEK 40k', '40.000')">
+                    <i class="fab fa-whatsapp"></i> Beli Sekarang
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 RIFF UNCEK. All Rights Reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/6282339828668" target="_blank" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        let currentPayment = null;
+
+        function selectPayment(method, element) {
+            currentPayment = method;
+            const allMethods = document.querySelectorAll('.pay-method');
+            allMethods.forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function order(productName, price) {
+            if (!currentPayment) {
+                alert("Silakan pilih metode pembayaran!");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const phoneNumber = '6282339828668';
+
+            // FORMAT PESAN WHATSAPP (TANPA %0A)
+            let message = `BANG RIF MAU ORDER ======= ITEM : ${productName} ======= PRICE : Rp ${price} ======= PAYMENT : ${currentPayment} =======`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const url = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
